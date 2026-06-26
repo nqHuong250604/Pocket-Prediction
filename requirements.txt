@@ -1,0 +1,7 @@
+torch
+MDAnalysis
+cupy-cuda12x
+numba
+scipy
+numpy==1.24.3
+tensorboard

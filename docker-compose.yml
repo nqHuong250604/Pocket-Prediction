@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: pocket_prediction_env
+    working_dir: /workspace/code
+    volumes:
+      # Mount code project hiện tại vào container
+      - .:/workspace/code
+      # Mount thư mục data riêng biệt
+      - ./data:/workspace/data
+    ports:
+      # Mở port cho TensorBoard
+      - "6006:6006"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # Tự động chạy TensorBoard ở thư mục gốc code
+    # Nếu muốn giữ container chạy im lặng, có thể thay bằng: command: tail -f /dev/null
+    command: tensorboard --logdir=logs --host=0.0.0.0 --port=6006

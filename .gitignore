@@ -1,0 +1,28 @@
+# Thư mục dữ liệu và sinh học
+data/
+*.xtc
+*.pdb
+
+# Logs & TensorBoard
+logs/
+runs/
+*.log
+
+# Trọng số AI / Models
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Môi trường ảo & Python caches
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Cấu hình IDE / OS
+.vscode/
+.idea/
+.DS_Store
