@@ -21,9 +21,10 @@ docker-compose up -d --build
 ```
 
 ### 2. Tiện ích và Cấu hình
-- **Truy cập VSCode**: Mở VSCode, cài đặt extension `Dev Containers`. Sau đó nhấn `F1` > chọn `Dev Containers: Attach to Running Container` để code trực tiếp trong môi trường.
-- **TensorBoard**: Hệ thống tự chạy TensorBoard ở thư mục `logs/`. Xem biểu đồ tại trình duyệt: [http://localhost:6006](http://localhost:6006)
-- Thư mục code hiện tại và thư mục `data/` được đồng bộ hóa (mount) tự động vào container. **Chú ý:** Các file dữ liệu sinh học nặng (`.pdb`, `.xtc`) hãy đặt vào thư mục `data/` để không bị push nhầm lên Git.
+- **Cách 1 - Dùng VSCode (Khuyên dùng)**: Mở VSCode bản chuẩn của Microsoft, cài đặt extension `Dev Containers`. Sau đó nhấn `F1` > chọn `Dev Containers: Attach to Running Container` để code trực tiếp trong môi trường.
+- **Cách 2 - Dùng Terminal (Dành cho IDE khác)**: Mở Terminal lên và gõ `docker exec -it pocket_prediction_env /bin/bash`. Terminal của bạn sẽ biến thành Linux bên trong Docker, bạn có thể gõ `python`, `pip` thoải mái ở đây.
+- **TensorBoard**: Hệ thống tự chạy TensorBoard. Xem biểu đồ tại trình duyệt: [http://localhost:6006](http://localhost:6006)
+- **Mount Dữ Liệu**: Thư mục code hiện tại và thư mục `data/` được đồng bộ hóa (mount) tự động. **Chú ý:** Các file dữ liệu sinh học nặng (`.pdb`, `.xtc`) hãy đặt vào thư mục `data/` để không bị push nhầm lên Git.
 
 ---
 
@@ -40,6 +41,12 @@ Team sử dụng mô hình Git tinh gọn cho quá trình 30 ngày để tối g
   - *Ví dụ nhánh của Hiếu*: `bio/hieu-data-loader`
 
 ### Quy trình làm việc hàng ngày (Daily Workflow)
+
+**Bước 0: (Chỉ làm lần đầu) Tải code về máy**
+```bash
+git clone <LINK_GITHUB_REPO_CỦA_TEAM>
+cd pocket_prediction
+```
 
 **Bước 1: Lấy code mới nhất về trước khi code**
 ```bash
